@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16.6-alpine3.21
+    container_name: postgres-academy
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: miusuario
+      POSTGRES_PASSWORD: mipassword
+      POSTGRES_DB: db_test
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d
+
+volumes:
+  pgdata:
