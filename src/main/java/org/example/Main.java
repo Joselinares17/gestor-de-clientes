@@ -1,9 +1,9 @@
 package org.example;
 
-import org.example.config.JDBCConnectionManager;
+import org.example.config.HibernateConfig;
 import org.example.entity.Customer;
 import org.example.repository.CustomerDAO;
-import org.example.repository.CustomerDAOJDBC;
+import org.example.repository.CustomerDAOHibernate;
 import org.example.service.CustomerService;
 import org.example.service.ICustomerService;
 
@@ -13,7 +13,7 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) throws SQLException {
-        CustomerDAO customerDAO = new CustomerDAOJDBC(JDBCConnectionManager.getConnection());
+        CustomerDAO customerDAO = new CustomerDAOHibernate();
         ICustomerService customerService = new CustomerService(customerDAO);
 
         System.out.println("---- Creando base de datos inicial de clientes... ----");
@@ -25,10 +25,14 @@ public class Main {
 
         for (Customer customer : initialCustomers) {
             try {
-                customerService.saveCustomer(customer);
-                System.out.println("Cliente guardado: " + customer.getName());
+                if (!customerService.existsCustomerByName(customer.getName())) {
+                    customerService.saveCustomer(customer);
+                    System.out.println("Cliente guardado: " + customer.getName());
+                } else {
+                    System.out.println("Cliente ya existe: " + customer.getName());
+                }
             } catch (RuntimeException e) {
-                System.err.println(e.getMessage());
+                System.err.println("Error al guardar cliente: " + e.getMessage());
             }
         }
         System.out.println("----------------------------------------------------\n");
@@ -68,7 +72,6 @@ public class Main {
         System.out.println("---- Clientes restantes en la base de datos: ----");
         customerService.findAllCustomers().forEach(System.out::println);
         System.out.println("----------------------------------------------------\n");
-
-        JDBCConnectionManager.closeConnection();
+        HibernateConfig.shutdown();
     }
 }

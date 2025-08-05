@@ -6,9 +6,9 @@ import java.sql.SQLException;
 import java.util.List;
 
 public interface ICustomerService {
-    void saveCustomer(Customer customer) throws SQLException;
-    List<Customer> findAllCustomers() throws SQLException;
-    Customer findCustomerByEmail(String email) throws SQLException;
-    void deleteCustomerByName(String name) throws SQLException;
-    boolean customerExistsByName(String name) throws SQLException;
+    void saveCustomer(Customer customer);
+    List<Customer> findAllCustomers();
+    Customer findCustomerByEmail(String email);
+    void deleteCustomerByName(String name);
+    boolean existsCustomerByName(String name);
 }

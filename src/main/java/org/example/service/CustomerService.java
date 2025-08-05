@@ -15,7 +15,7 @@ public class CustomerService implements ICustomerService {
     }
 
     @Override
-    public void saveCustomer(Customer customer) throws SQLException {
+    public void saveCustomer(Customer customer) {
         if (customer == null) {
             throw new IllegalArgumentException("Customer cannot be null");
         }
@@ -35,17 +35,17 @@ public class CustomerService implements ICustomerService {
     }
 
     @Override
-    public List<Customer> findAllCustomers() throws SQLException {
+    public List<Customer> findAllCustomers() {
         return customerDAO.findAll();
     }
 
     @Override
-    public Customer findCustomerByEmail(String email) throws SQLException {
+    public Customer findCustomerByEmail(String email) {
         return customerDAO.findByEmail(email);
     }
 
     @Override
-    public void deleteCustomerByName(String name) throws SQLException {
+    public void deleteCustomerByName(String name) {
         if (!customerDAO.existsByName(name)) {
             throw new RuntimeException("Error: No se puede eliminar. No se encontró un cliente con el nombre '" + name + "'.");
         }
@@ -53,7 +53,7 @@ public class CustomerService implements ICustomerService {
     }
 
     @Override
-    public boolean customerExistsByName(String name) throws SQLException {
+    public boolean existsCustomerByName(String name) {
         return customerDAO.existsByName(name);
     }
 }
